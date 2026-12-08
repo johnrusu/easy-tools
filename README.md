@@ -40,13 +40,13 @@ Real-time currency conversion tool with live exchange rates and a clean, intuiti
 - **Features**: Live exchange rates, quick calculations
 - **Live Demo**: [Currency Converter](https://johnrusu.github.io/vue-currency-converter/)
 
-### 5. React Notes
+### 5. Folio
 
-Modern notes application with advanced organization and customization features.
+Full-stack notes workspace with Markdown support, image galleries, file attachments, and cloud sync.
 
-- **Tech Stack**: React, Redux, Material-UI, TailwindCSS
-- **Features**: Drag-and-drop, text search, highlighting, dark/light mode, localStorage persistence
-- **Live Demo**: [React Notes](https://johnrusu.github.io/react-notes/)
+- **Tech Stack**: React, TypeScript, Redux Toolkit, Material-UI, TailwindCSS, Auth0, MongoDB
+- **Features**: Markdown & HTML preview, image gallery, file attachments, drag-and-drop, highlighting, dark/light mode, cloud sync & local guest mode
+- **Live Demo**: [Folio](https://johnrusu.github.io/folio/)
 
 ### 6. Email Sender Service
 
