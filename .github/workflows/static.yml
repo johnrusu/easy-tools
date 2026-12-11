@@ -31,8 +31,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Refresh the portfolio snapshot
-        run: node resources/refresh-portfolio.js || echo "Using the committed portfolio snapshot"
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact

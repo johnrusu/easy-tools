@@ -145,7 +145,7 @@
       }
     </script>
 
-    <link rel="stylesheet" href="resources/styles.css?v=2" />
+    <link rel="stylesheet" href="resources/styles.css?v=3" />
     <script>
       // Hide the written cards until the live collection arrives, so they never swap in view.
       document.documentElement.classList.add("projects-loading");
@@ -153,7 +153,7 @@
         document.documentElement.classList.remove("projects-loading");
       }, 20000);
     </script>
-    <script src="resources/projects.js?v=2" defer></script>
+    <script src="resources/projects.js?v=3" defer></script>
   </head>
   <body>
     <svg
@@ -559,6 +559,13 @@
             <p>Try another name, technology, or category.</p>
             <button id="resetFilters" class="button-primary" type="button">
               Clear filters
+            </button>
+          </div>
+          <div id="loadError" class="empty-state" role="alert" hidden>
+            <strong>The collection couldn't load</strong>
+            <p>Check your connection and try again.</p>
+            <button id="retryLoad" class="button-primary" type="button">
+              Try again
             </button>
           </div>
           <p

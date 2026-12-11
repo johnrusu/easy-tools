@@ -1,10 +1,9 @@
-// Fills the collection from the published portfolio, or from the snapshot deployed with the page.
-// Skeleton cards stand in until the cards are rendered.
+// Fills the collection from the published portfolio API.
+// Skeleton cards stand in until the cards are rendered; a retry message shows when the read fails.
 (() => {
   const PORTFOLIO_URL = "https://rusu-ionut.ro/api/v1/portfolio";
-  const PORTFOLIO_SNAPSHOT = "resources/portfolio.json";
   const REQUEST_TIMEOUT_MS = 8000;
-  // The skeleton stays at least this long after the page starts, so it never blinks past.
+  // The skeleton stays at least this long, so it never blinks past.
   const MIN_SKELETON_MS = 900;
   const CATEGORY_LABELS = {
     web: "Web",
@@ -55,6 +54,7 @@
   const count = document.getElementById("projectCount");
   const status = document.getElementById("resultsStatus");
   const emptyState = document.getElementById("emptyState");
+  const loadError = document.getElementById("loadError");
   let category = "all";
 
   function toOneLine(value) {
@@ -197,7 +197,7 @@
       if (!card.hidden) visibleCount += 1;
     });
     count.textContent = String(visibleCount).padStart(2, "0");
-    emptyState.hidden = visibleCount !== 0;
+    emptyState.hidden = visibleCount !== 0 || !loadError.hidden;
     status.textContent =
       category === "all" && !query
         ? ""
@@ -215,6 +215,11 @@
       });
     });
     search.addEventListener("input", updateProjects);
+    document.getElementById("retryLoad").addEventListener("click", () => {
+      loadError.hidden = true;
+      document.documentElement.classList.add("projects-loading");
+      load();
+    });
     document.getElementById("resetFilters").addEventListener("click", () => {
       search.value = "";
       filters[0].click();
@@ -261,17 +266,16 @@
 
   function load() {
     grid.setAttribute("aria-busy", "true");
+    const started = performance.now();
     return readItems(PORTFOLIO_URL)
       .catch(() => [])
-      .then((live) => (live.length ? live : readItems(PORTFOLIO_SNAPSHOT)))
-      .catch(() => [])
-      .then((projects) => {
-        render(projects);
-      })
-      .finally(() => {
-        updateProjects();
-        const wait = Math.max(0, MIN_SKELETON_MS - performance.now());
+      .then((projects) => render(projects))
+      .catch(() => false)
+      .then((rendered) => {
+        const wait = Math.max(0, MIN_SKELETON_MS - (performance.now() - started));
         setTimeout(() => {
+          loadError.hidden = rendered;
+          updateProjects();
           grid.removeAttribute("aria-busy");
           reveal();
         }, wait);
@@ -283,7 +287,7 @@
     document.documentElement.classList.remove("projects-loading");
   }
 
-  if (!grid || !search || !count || !status || !emptyState || !filters.length) {
+  if (!grid || !search || !count || !status || !emptyState || !loadError || !filters.length) {
     document.documentElement.classList.remove("projects-loading");
     return;
   }
