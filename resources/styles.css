@@ -1049,3 +1049,97 @@ input:focus-visible {
     animation: none !important;
   }
 }
+
+/* Loading state: skeleton cards stand in until the live collection is rendered. */
+.projects-skeleton {
+  display: none;
+}
+.projects-loading .projects-skeleton {
+  display: grid;
+}
+.projects-loading #projectGrid,
+.projects-loading #projectCount {
+  visibility: hidden;
+}
+.projects-loading #projectGrid {
+  display: none;
+}
+.skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 320px;
+  background: #fffefa;
+  border: 1px solid #dfe5db;
+  border-radius: 10px;
+  padding: 25px;
+}
+.skeleton-block {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--mint) 25%, #f3f7f2 50%, var(--mint) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+.skeleton-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.skeleton-title {
+  width: 60%;
+  height: 20px;
+  margin-bottom: 6px;
+}
+.skeleton-line {
+  width: 100%;
+  height: 12px;
+}
+.skeleton-line.short {
+  width: 70%;
+}
+.skeleton-chips {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+.skeleton-chip {
+  width: 64px;
+  height: 22px;
+}
+.projects.is-revealed {
+  animation: projects-reveal 0.35s ease-out;
+}
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@keyframes projects-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1050px) {
+  .skeleton-card:nth-child(n + 5) {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .skeleton-card {
+    min-height: 300px;
+    padding: 24px;
+  }
+  .skeleton-card:nth-child(n + 3) {
+    display: none;
+  }
+}

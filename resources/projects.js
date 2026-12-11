@@ -269,10 +269,25 @@
       .finally(() => {
         grid.removeAttribute("aria-busy");
         updateProjects();
+        reveal();
       });
   }
 
-  if (!grid || !search || !count || !status || !emptyState || !filters.length) return;
+  /** Swaps the skeleton for the finished cards in one step, with a short fade. */
+  function reveal() {
+    const root = document.documentElement;
+    if (!root.classList.contains("projects-loading")) return;
+    root.classList.remove("projects-loading");
+    grid.classList.add("is-revealed");
+    grid.addEventListener("animationend", () => grid.classList.remove("is-revealed"), {
+      once: true,
+    });
+  }
+
+  if (!grid || !search || !count || !status || !emptyState || !filters.length) {
+    document.documentElement.classList.remove("projects-loading");
+    return;
+  }
   bindControls();
   load();
 })();

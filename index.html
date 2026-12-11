@@ -146,6 +146,13 @@
     </script>
 
     <link rel="stylesheet" href="resources/styles.css" />
+    <script>
+      // Hide the written cards until the live collection arrives, so they never swap in view.
+      document.documentElement.classList.add("projects-loading");
+      setTimeout(function () {
+        document.documentElement.classList.remove("projects-loading");
+      }, 20000);
+    </script>
     <script src="resources/projects.js" defer></script>
   </head>
   <body>
@@ -423,6 +430,80 @@
                 placeholder="Find a project or technology…"
                 aria-label="Search projects by name or technology"
             /></label>
+          </div>
+          <div class="projects projects-skeleton" aria-hidden="true">
+            <div class="skeleton-card">
+              <span class="skeleton-block skeleton-icon"></span>
+              <span class="skeleton-block skeleton-title"></span>
+              <span class="skeleton-block skeleton-line"></span>
+              <span class="skeleton-block skeleton-line"></span>
+              <span class="skeleton-block skeleton-line short"></span>
+              <span class="skeleton-chips">
+                <span class="skeleton-block skeleton-chip"></span>
+                <span class="skeleton-block skeleton-chip"></span>
+                <span class="skeleton-block skeleton-chip"></span>
+              </span>
+            </div>
+            <div class="skeleton-card">
+              <span class="skeleton-block skeleton-icon"></span>
+              <span class="skeleton-block skeleton-title"></span>
+              <span class="skeleton-block skeleton-line"></span>
+              <span class="skeleton-block skeleton-line"></span>
+              <span class="skeleton-block skeleton-line short"></span>
+              <span class="skeleton-chips">
+                <span class="skeleton-block skeleton-chip"></span>
+                <span class="skeleton-block skeleton-chip"></span>
+                <span class="skeleton-block skeleton-chip"></span>
+              </span>
+            </div>
+            <div class="skeleton-card">
+              <span class="skeleton-block skeleton-icon"></span>
+              <span class="skeleton-block skeleton-title"></span>
+              <span class="skeleton-block skeleton-line"></span>
+              <span class="skeleton-block skeleton-line"></span>
+              <span class="skeleton-block skeleton-line short"></span>
+              <span class="skeleton-chips">
+                <span class="skeleton-block skeleton-chip"></span>
+                <span class="skeleton-block skeleton-chip"></span>
+                <span class="skeleton-block skeleton-chip"></span>
+              </span>
+            </div>
+            <div class="skeleton-card">
+              <span class="skeleton-block skeleton-icon"></span>
+              <span class="skeleton-block skeleton-title"></span>
+              <span class="skeleton-block skeleton-line"></span>
+              <span class="skeleton-block skeleton-line"></span>
+              <span class="skeleton-block skeleton-line short"></span>
+              <span class="skeleton-chips">
+                <span class="skeleton-block skeleton-chip"></span>
+                <span class="skeleton-block skeleton-chip"></span>
+                <span class="skeleton-block skeleton-chip"></span>
+              </span>
+            </div>
+            <div class="skeleton-card">
+              <span class="skeleton-block skeleton-icon"></span>
+              <span class="skeleton-block skeleton-title"></span>
+              <span class="skeleton-block skeleton-line"></span>
+              <span class="skeleton-block skeleton-line"></span>
+              <span class="skeleton-block skeleton-line short"></span>
+              <span class="skeleton-chips">
+                <span class="skeleton-block skeleton-chip"></span>
+                <span class="skeleton-block skeleton-chip"></span>
+                <span class="skeleton-block skeleton-chip"></span>
+              </span>
+            </div>
+            <div class="skeleton-card">
+              <span class="skeleton-block skeleton-icon"></span>
+              <span class="skeleton-block skeleton-title"></span>
+              <span class="skeleton-block skeleton-line"></span>
+              <span class="skeleton-block skeleton-line"></span>
+              <span class="skeleton-block skeleton-line short"></span>
+              <span class="skeleton-chips">
+                <span class="skeleton-block skeleton-chip"></span>
+                <span class="skeleton-block skeleton-chip"></span>
+                <span class="skeleton-block skeleton-chip"></span>
+              </span>
+            </div>
           </div>
           <div class="projects" id="projectGrid">
             <div class="project-card" data-category="web">
