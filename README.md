@@ -73,7 +73,9 @@ Standalone Express-only project for sending HTML emails with Nodemailer.
 - Responsive project cards with direct app, demo, and source links
 
 The site uses plain HTML, CSS, and JavaScript without a build step. Page styles
-live in `resources/styles.css`; project filtering lives in `resources/projects.js`.
+live in `resources/styles.css`. `resources/projects.js` reads the published
+portfolio and filters the collection; the cards in `index.html` stay in place
+when that read fails.
 
 ## 📦 Installation & Usage
 

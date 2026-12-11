@@ -646,18 +646,27 @@ input:focus-visible {
 }
 .project-title {
   margin: 0;
+  overflow-wrap: break-word;
   font-size: 18px;
   line-height: 1.4;
   letter-spacing: -0.35px;
   font-weight: 650;
 }
 .project-title-link {
+  display: block;
   margin-bottom: 10px;
+}
+.project-card > .project-title {
+  margin: 0 0 10px;
 }
 .project-title-link:hover {
   color: var(--teal);
 }
 .project-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
   font-size: 13px;
   line-height: 1.8;
   color: var(--muted);
