@@ -1,9 +1,11 @@
-// Fills the collection from the published portfolio.
-// The cards written in the page stay when that read fails.
+// Fills the collection from the published portfolio, or from the snapshot deployed with the page.
+// Skeleton cards stand in until the cards are rendered.
 (() => {
   const PORTFOLIO_URL = "https://rusu-ionut.ro/api/v1/portfolio";
   const PORTFOLIO_SNAPSHOT = "resources/portfolio.json";
   const REQUEST_TIMEOUT_MS = 8000;
+  // The skeleton stays at least this long after the page starts, so it never blinks past.
+  const MIN_SKELETON_MS = 900;
   const CATEGORY_LABELS = {
     web: "Web",
     commerce: "Commerce",
@@ -267,21 +269,18 @@
         render(projects);
       })
       .finally(() => {
-        grid.removeAttribute("aria-busy");
         updateProjects();
-        reveal();
+        const wait = Math.max(0, MIN_SKELETON_MS - performance.now());
+        setTimeout(() => {
+          grid.removeAttribute("aria-busy");
+          reveal();
+        }, wait);
       });
   }
 
-  /** Swaps the skeleton for the finished cards in one step, with a short fade. */
+  /** Swaps the skeleton for the finished cards in one step. */
   function reveal() {
-    const root = document.documentElement;
-    if (!root.classList.contains("projects-loading")) return;
-    root.classList.remove("projects-loading");
-    grid.classList.add("is-revealed");
-    grid.addEventListener("animationend", () => grid.classList.remove("is-revealed"), {
-      once: true,
-    });
+    document.documentElement.classList.remove("projects-loading");
   }
 
   if (!grid || !search || !count || !status || !emptyState || !filters.length) {
